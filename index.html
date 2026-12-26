@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>减持早报 · 公开披露选刊</title>
+  <link rel="stylesheet" href="./serif-font.css">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./data/showcase-data.js"></script>
+  <script defer src="./app.js"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="主导航">
+    <button data-view="daily">日报</button>
+    <button data-view="trades">交易</button>
+    <button data-view="sellers">卖方</button>
+    <button data-view="buyers">买方</button>
+    <button data-view="securities">全市场</button>
+    <button data-view="detail">条款拆解</button>
+    <button data-view="law">法规速查</button>
+  </nav>
+  <div id="dates" class="row" aria-label="实刊切换"></div>
+  <button id="theme">深色</button>
+</header>
+<main>
+  <section id="daily">
+    <div id="front"></div>
+    <section id="stream">
+      <div class="bar"><h2>分版阅览</h2><input id="search" type="search" aria-label="检索本期公告" placeholder="代码、简称或股东名称"></div>
+      <div class="row choices" id="groups"></div>
+      <div id="stories" aria-live="polite"></div>
+    </section>
+  </section>
+  <section id="trades" class="catalog" hidden>
+    <h1>盘后大宗与固定价格交易</h1>
+    <div id="tradesIntro"></div><div id="trend"></div>
+    <div class="row choices"><button data-trade-kind="block">大宗交易席位成交</button><button data-trade-kind="afterhours">盘后固定价格成交</button>
+      <input type="search" id="tradesQuery" aria-label="证券或营业部" placeholder="证券或营业部">
+    </div>
+    <div id="tradesRows" aria-live="polite"></div>
+  </section>
+  <section id="sellers" class="catalog" hidden>
+    <h1>上市公司股东在途减持与限售解禁</h1>
+    <div id="sellersIntro"></div><div id="sources"></div>
+    <div class="row choices"><button data-seller-tab="active">在途减持计划</button><button data-seller-tab="unlock">临近解禁日历</button><select id="sellersBoard" aria-label="板块"></select>
+      <input type="search" id="sellersQuery" aria-label="代码、简称或股东" placeholder="代码、简称或股东">
+    </div>
+    <div id="sellersRows" aria-live="polite"></div>
+  </section>
+  <section id="buyers" class="catalog" hidden>
+    <h1>公开披露获配与协议受让机构名录</h1>
+    <div id="buyersIntro"></div>
+    <div class="row choices"><button data-buyer-method="定向增发">定向增发</button><button data-buyer-method="询价转让">询价转让</button><button data-buyer-method="协议转让">协议转让</button>
+      <input type="search" id="buyersQuery" aria-label="机构、标的或行业" placeholder="机构、标的或行业">
+    </div>
+    <div id="ranking"></div><div id="buyersRows" aria-live="polite"></div>
+  </section>
+  <section id="securities" class="catalog" hidden>
+    <h1>全市场 A 股证券减持与大宗态势目录</h1>
+    <div id="securitiesIntro"></div>
+    <div class="row choices"><select id="securitiesBoard" aria-label="板块"></select>
+      <input type="search" id="securitiesQuery" aria-label="代码、简称或行业" placeholder="代码、简称或行业">
+    </div>
+    <div id="securitiesRows" aria-live="polite"></div>
+  </section>
+  <section id="detail" hidden></section>
+  <section id="law" hidden>
+    <div class="bar"><h1>受让锁定期速查</h1><small id="checked"></small></div>
+    <div class="row filters">
+      <select id="market" aria-label="适用市场"><option value="">全部市场</option><option>沪市</option><option>深市</option><option>北交所</option></select>
+      <select id="result" aria-label="判定结论"><option value="">全部结论</option><option>锁六个月</option><option>本条不锁</option><option>其他口径</option></select>
+      <input id="ruleQuery" type="search" aria-label="查找规则" placeholder="首发前、大宗、创投、一致行动人、90日">
+    </div>
+    <div id="rules" aria-live="polite"></div>
+    <h2>法规与监管案例名录</h2>
+    <div class="row filters">
+      <select id="authority" aria-label="制定机关"></select>
+      <input id="docQuery" type="search" aria-label="查找法规与案例" placeholder="文件名称、制定机关或版本">
+    </div>
+    <div id="docs" aria-live="polite"></div>
+  </section>
+</main>
+<footer>本页为基于沪深北交易所及巨潮资讯网法定公开披露公告生成的纯静态只读演示页（零后端数据库连接、不构成任何投资建议或交易撮合）；公告原文版权归各上市公司及法定披露媒体所有。联系交流：LeskovarClakley@gmail.com</footer>
+</body>
+</html>
